@@ -20,33 +20,9 @@
         "tags": ["hotové"]
     },
     {
-        "id": "soon-1",
-        "title": "Čoskoro",
-        "description": "Placeholder na ďalšiu hru.",
-        "photo": null,
-        "links": [],
-        "tags": ["placeholder"]
-    },
-    {
-        "id": "soon-2",
-        "title": "Čoskoro",
-        "description": "Placeholder na ďalšiu hru.",
-        "photo": null,
-        "links": [],
-        "tags": ["placeholder"]
-    },
-    {
-        "id": "soon-3",
-        "title": "Čoskoro",
-        "description": "Placeholder na ďalšiu hru.",
-        "photo": null,
-        "links": [],
-        "tags": ["placeholder"]
-    },
-    {
-        "id": "soon-4",
-        "title": "Čoskoro",
-        "description": "Placeholder na ďalšiu hru.",
+        "id": "wip",
+        "title": "Práve na tom robím",
+        "description": "Ďalšia hra sa ešte pečie. Vráť sa neskôr.",
         "photo": null,
         "links": [],
         "tags": ["placeholder"]

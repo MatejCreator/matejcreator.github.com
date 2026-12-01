@@ -2,62 +2,46 @@
     {
         "id": "site",
         "title": "Osobná stránka",
-        "description": "HTML, CSS a JS bez frameworku — hero, menu a skryté veci.",
+        "description": "HTML, CSS a JS bez frameworku.",
         "photo": null,
         "links": [
             { "label": "Otvoriť", "url": "index.html" },
             { "label": "GitHub", "url": "https://github.com/MatejCreator" }
-        ],
-        "tags": ["web"]
+        ]
     },
     {
-        "id": "autobiography",
-        "title": "Autobiografia",
-        "description": "Časová os rokov s úrovňami prístupu a JSON textami.",
+        "id": "coins",
+        "title": "Java Coins segmentation",
+        "description": "Segmentácia mincí v Jave — morfológia, prahovanie a ďalšie klasické CV kroky na oddelenie a počítanie objektov. Kód a fotku doplním neskôr.",
         "photo": null,
-        "links": [
-            { "label": "Otvoriť", "url": "autobiography.html" }
-        ],
-        "tags": ["web"]
+        "links": []
     },
     {
-        "id": "placeholder-1",
-        "title": "Ďalší projekt",
-        "description": "Placeholder — doplň v projects.json názov, popis, photo a linky.",
+        "id": "starwars-runner",
+        "title": "StarWars runner ship",
+        "description": "Jednoduchá runner hra v C++ na školskom frameworku. Lietáš loďou, vyhýbaš sa prekážkam — školský projekt s hernou logikou a renderom.",
         "photo": null,
-        "links": [
-            { "label": "Čoskoro", "url": "404page.html" }
-        ],
-        "tags": []
+        "links": []
     },
     {
-        "id": "game",
-        "title": "Hra / experiment",
-        "description": "Miesto pre ďalšiu hru alebo školský projekt.",
+        "id": "gestikulator",
+        "title": "Gestikulator 3000",
+        "description": "Rozpoznávanie gest ruky na ovládanie Windows skratiek. Kamera sníma gesto, systém ho mapuje na akciu — hands-free ovládanie PC.",
         "photo": null,
-        "links": [
-            { "label": "Play", "url": "play.html" }
-        ],
-        "tags": ["game"]
+        "links": []
     },
     {
-        "id": "cv",
-        "title": "Computer vision",
-        "description": "Školské a side veci okolo spracovania obrazu.",
+        "id": "fnb-mri",
+        "title": "FNB classifier · MRI preprocessing",
+        "description": "Knižnica na predpracovanie MRI dát pre FNB klasifikátor. Pipeline na čistenie a prípravu vstupov pred tréningom / inferenciou. Popis ešte doladím.",
         "photo": null,
-        "links": [
-            { "label": "Čoskoro", "url": "404page.html" }
-        ],
-        "tags": ["school"]
+        "links": []
     },
     {
-        "id": "slot",
-        "title": "Experiment",
-        "description": "Voľný slot na ďalší nápad.",
+        "id": "wip",
+        "title": "???",
+        "description": "placeholder",
         "photo": null,
-        "links": [
-            { "label": "Čoskoro", "url": "404page.html" }
-        ],
-        "tags": []
+        "links": []
     }
 ]

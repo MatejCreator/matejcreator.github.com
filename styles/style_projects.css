@@ -175,22 +175,6 @@ a {
     line-height: 1.55;
 }
 
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-}
-
-.project-tags span {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.15rem 0.5rem;
-}
-
 .project-links {
     display: flex;
     flex-wrap: wrap;
@@ -234,7 +218,7 @@ footer p {
     }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 700px) {
     .projects-grid {
         grid-template-columns: 1fr;
         width: 90%;

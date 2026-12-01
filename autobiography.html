@@ -124,6 +124,10 @@
             }
         }
 
+        // Hover-scrub len na desktope s myšou.
+        // Na mobile mousemove z touchu posúva timeline pod prstom a klikne zlý rok.
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
         let scrollTarget = 0;
         let scrollCurrent = 0;
         let scrolling = false;
@@ -141,7 +145,8 @@
             requestAnimationFrame(tickScroll);
         }
 
-        navContainer.addEventListener("mousemove", (e) => {
+        function onMouseMoveScrub(e) {
+            if (!finePointer.matches) return;
             const rect = navContainer.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const percentage = x / rect.width;
@@ -152,17 +157,32 @@
             if (maxScroll <= 0) return;
             scrollTarget = t * maxScroll;
             if (!scrolling) tickScroll();
-        });
+        }
+
+        function syncScrubMode() {
+            navContainer.classList.toggle("is-scrub", finePointer.matches);
+            if (finePointer.matches) {
+                navContainer.addEventListener("mousemove", onMouseMoveScrub);
+            } else {
+                navContainer.removeEventListener("mousemove", onMouseMoveScrub);
+                scrolling = false;
+            }
+        }
+
+        syncScrubMode();
+        if (typeof finePointer.addEventListener === "function") {
+            finePointer.addEventListener("change", syncScrubMode);
+        } else if (typeof finePointer.addListener === "function") {
+            finePointer.addListener(syncScrubMode);
+        }
 
         navContainer.addEventListener("wheel", (e) => {
             if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
                 e.preventDefault();
                 const maxScroll = navContainer.scrollWidth - navContainer.clientWidth;
-                scrollTarget = Math.max(0, Math.min(maxScroll, scrollTarget + e.deltaY));
-                if (!scrolling) {
-                    scrollCurrent = navContainer.scrollLeft;
-                    tickScroll();
-                }
+                scrollCurrent = navContainer.scrollLeft;
+                scrollTarget = Math.max(0, Math.min(maxScroll, scrollCurrent + e.deltaY));
+                if (!scrolling) tickScroll();
             }
         }, { passive: false });
 
@@ -170,6 +190,10 @@
             currentYear = year;
             document.querySelectorAll(".year-btn").forEach((b) => b.classList.remove("active"));
             clickedBtn.classList.add("active");
+            // na mobile nech aktívny rok ostane v dohľade bez skákania do stredu scrubom
+            if (!finePointer.matches) {
+                clickedBtn.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+            }
             updateContent();
         }
 

@@ -20,17 +20,16 @@
                 Matej Palčo
             </h1>
             <p class="hero-lead">
-                Vitaj v mojom „svete“ – som Matej (ak si Čech, Matěj),
+                Vitaj v mojom „svete“. Som Matej (ak si Čech, Matěj),
                 študent poháňaný zeleným čajom a občasnými výbuchmi geniality.
-                Tu nechávam voľne behať projekty — od hier po experimenty s kódom.
             </p>
-            <span class="hero-scroll" aria-hidden="true">↓</span>
+            <button type="button" class="hero-scroll" id="hero-scroll" aria-label="Prejsť na About">↓</button>
         </div>
     </section>
 
-    <main class="nav-section">
+    <main class="nav-section" id="menu">
         <nav class="menu" aria-label="Hlavné odkazy">
-            <a class="menu-item" href="404page.html">
+            <a class="menu-item" href="about.html">
                 <span class="menu-num">01</span>
                 <span class="menu-label">About</span>
                 <span class="menu-hint">áno, aj ja mám CV. zatiaľ nie tu</span>
@@ -43,7 +42,7 @@
             <a class="menu-item" href="play.html">
                 <span class="menu-num">03</span>
                 <span class="menu-label">Play</span>
-                <span class="menu-hint">hry, ktoré by ťa nemali zničiť… asi</span>
+                <span class="menu-hint">nie je to nic moc ale…</span>
             </a>
             <a class="menu-item" href="autobiography.html">
                 <span class="menu-num">04</span>
@@ -73,5 +72,31 @@
             </p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const arrow = document.getElementById("hero-scroll");
+            const menu = document.getElementById("menu");
+            if (!arrow || !menu) return;
+
+            function atTop() {
+                return window.scrollY < 28;
+            }
+
+            function syncArrow() {
+                const show = atTop();
+                arrow.classList.toggle("is-hidden", !show);
+                arrow.setAttribute("aria-hidden", show ? "false" : "true");
+                arrow.tabIndex = show ? 0 : -1;
+            }
+
+            arrow.addEventListener("click", function () {
+                menu.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+
+            window.addEventListener("scroll", syncArrow, { passive: true });
+            syncArrow();
+        })();
+    </script>
 </body>
 </html>

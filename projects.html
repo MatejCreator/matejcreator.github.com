@@ -86,17 +86,6 @@
                 article.appendChild(h2);
                 article.appendChild(p);
 
-                if (item.tags && item.tags.length) {
-                    const tags = document.createElement("div");
-                    tags.className = "project-tags";
-                    item.tags.forEach(function (t) {
-                        const span = document.createElement("span");
-                        span.textContent = t;
-                        tags.appendChild(span);
-                    });
-                    article.appendChild(tags);
-                }
-
                 const linkList = item.links || [];
                 if (linkList.length) {
                     const links = document.createElement("div");

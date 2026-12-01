@@ -240,7 +240,7 @@ footer p {
 
 @media (max-width: 1100px) {
     .play-grid {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -251,9 +251,15 @@ footer p {
     }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 700px) {
     .play-grid {
         grid-template-columns: repeat(2, 1fr);
-        width: 92%;
+    }
+}
+
+@media (max-width: 560px) {
+    .play-grid {
+        grid-template-columns: 1fr;
+        width: 90%;
     }
 }

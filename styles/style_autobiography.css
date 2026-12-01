@@ -178,11 +178,18 @@ body {
     gap: 0.65rem;
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
-    cursor: ew-resize;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    cursor: default;
     white-space: nowrap;
     scrollbar-width: none;
     -ms-overflow-style: none;
     flex: 0 0 auto;
+    touch-action: pan-x;
+}
+
+.timeline-nav.is-scrub {
+    cursor: ew-resize;
 }
 
 .timeline-nav::-webkit-scrollbar {
