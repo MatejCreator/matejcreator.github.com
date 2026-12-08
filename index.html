@@ -23,7 +23,9 @@
                 Vitaj v mojom „svete“. Som Matej (ak si Čech, Matěj),
                 študent poháňaný zeleným čajom a občasnými výbuchmi geniality.
             </p>
-            <button type="button" class="hero-scroll" id="hero-scroll" aria-label="Prejsť na About">↓</button>
+            <div class="hero-scroll-slot">
+                <button type="button" class="hero-scroll" id="hero-scroll" aria-label="Prejsť na About">↓</button>
+            </div>
         </div>
     </section>
 
@@ -79,12 +81,12 @@
             const menu = document.getElementById("menu");
             if (!arrow || !menu) return;
 
-            function atTop() {
-                return window.scrollY < 28;
+            function scrollTop() {
+                return window.pageYOffset || document.documentElement.scrollTop || 0;
             }
 
             function syncArrow() {
-                const show = atTop();
+                const show = scrollTop() < 48;
                 arrow.classList.toggle("is-hidden", !show);
                 arrow.setAttribute("aria-hidden", show ? "false" : "true");
                 arrow.tabIndex = show ? 0 : -1;
@@ -95,6 +97,7 @@
             });
 
             window.addEventListener("scroll", syncArrow, { passive: true });
+            window.addEventListener("resize", syncArrow, { passive: true });
             syncArrow();
         })();
     </script>
